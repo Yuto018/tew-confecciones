@@ -2,119 +2,70 @@
 const WHATSAPP = "51900000000";
 // ============================================================================================
 
-const form = document.getElementById("cotizar");
-const err = document.getElementById("q-error");
-const lot = document.getElementById("order-no");
-const root = document.documentElement;
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-document.getElementById("yr").textContent = new Date().getFullYear();
-
 const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
-document.getElementById("wa-direct").href = wa("Hola TEW Confecciones, quiero cotizar un pedido.");
+document.querySelectorAll(".js-year").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-// Garment chip -> thread colour + cone label code
-const radios = [...form.querySelectorAll('input[name="prenda"]')];
-function pickColor() {
-  const r = radios.find((x) => x.checked);
-  root.style.setProperty("--thread", r.dataset.color);
-  lot.textContent = String(radios.indexOf(r) + 1).padStart(2, "0");
-  // the thread now leaves the cone of the chosen colour
-  document.querySelectorAll(".cone").forEach((c) => {
-    const on = c.dataset.cone === r.dataset.cone;
-    c.classList.toggle("active", on);
-    if (on) c.setAttribute("data-thread", "start"); else c.removeAttribute("data-thread");
+// ---------- Quote form (home) ----------
+const form = document.getElementById("quote");
+if (form) {
+  const err = document.getElementById("q-error");
+  const fail = (text, name) => { err.textContent = text; err.hidden = false; form.elements[name].focus(); };
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const qty = parseInt(d.get("cantidad"), 10);
+    const brand = (d.get("empresa") || "").trim();
+    if (!qty || qty < 1) return fail("Indica cuántas prendas necesitas.", "cantidad");
+    if (!brand) return fail("Escribe el nombre de tu empresa o marca.", "empresa");
+    err.hidden = true;
+    const detail = (d.get("detalle") || "").trim();
+    const msg = `Hola TEW Confecciones, quiero cotizar un pedido.\n• Prenda: ${d.get("prenda")}\n• Cantidad: ${qty}\n• Empresa/marca: ${brand}` +
+      (detail ? `\n• Detalle: ${detail}` : "");
+    window.open(wa(msg), "_blank", "noopener");
   });
-  if (window.__threadReady) { build(); setTimeout(build, 650); } // again once the cone has lifted
-}
-radios.forEach((r) => r.addEventListener("change", pickColor));
-pickColor();
-
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const d = new FormData(form);
-  const qty = parseInt(d.get("cantidad"), 10);
-  const brand = (d.get("empresa") || "").trim();
-  if (!qty || qty < 1) return fail("Indica cuántas prendas necesitas.", "cantidad");
-  if (!brand) return fail("Escribe el nombre de tu empresa o marca.", "empresa");
-  err.hidden = true;
-  const detail = (d.get("detalle") || "").trim();
-  const msg =
-    `Hola TEW Confecciones, quiero cotizar un pedido.\n` +
-    `• Prenda: ${d.get("prenda")}\n• Cantidad: ${qty}\n• Empresa/marca: ${brand}` +
-    (detail ? `\n• Detalle: ${detail}` : "");
-  window.open(wa(msg), "_blank", "noopener");
-});
-
-function fail(text, name) {
-  err.textContent = text;
-  err.hidden = false;
-  form.elements[name].focus();
 }
 
-// ---- The thread: one line sewn down the page through [data-thread] anchors ----
-const svg = document.getElementById("thread");
-const paths = svg.querySelectorAll("path");
-let len = 0;
+// ---------- Catalogue ----------
+const list = document.getElementById("products");
+if (list && typeof PRODUCTOS !== "undefined") {
+  const filters = document.getElementById("filters");
+  const count = document.getElementById("count");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-function build() {
-  const W = document.documentElement.clientWidth;
-  const H = document.documentElement.scrollHeight;
-  svg.setAttribute("width", W);
-  svg.setAttribute("height", H);
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const narrow = W < 760;
-  const pts = [...document.querySelectorAll("[data-thread]")].map((el) => {
-    const b = el.getBoundingClientRect();
-    const y = b.top + scrollY;
-    const k = el.dataset.thread;
-    if (k === "start") return [b.left + b.width / 2, y + 6];
-    if (narrow) return [W - 14, y + b.height / 2];
-    if (k === "right") return [Math.min(W - 24, b.right + 40), y + b.height / 2];
-    if (k === "left") return [Math.max(24, b.left - 28), y + b.height / 2];
-    if (k === "end") return [W / 2, y - 30];
-    return [b.left + b.width / 2, y + b.height + 30];
-  });
-  if (pts.length < 2) return;
-  // the thread leaves the cone upward, loops over the rack, then falls
-  const [sx, sy] = pts[0];
-  let d = `M${sx} ${sy} C ${sx} ${sy - 70}, ${sx + 120} ${sy - 60}, ${sx + 110} ${sy + 60}`;
-  let [px, py] = [sx + 110, sy + 60];
-  for (let i = 1; i < pts.length; i++) {
-    const [x, y] = pts[i];
-    const m = (y - py) * 0.5;
-    d += ` C ${px} ${py + m}, ${x} ${y - m}, ${x} ${y}`;
-    [px, py] = [x, y];
-  }
-  paths.forEach((p) => p.setAttribute("d", d));
-  window.__threadReady = true;
-  len = paths[1].getTotalLength();
-  paths.forEach((p) => (p.style.strokeDasharray = `${len} ${len}`));
-  draw();
-}
+  list.innerHTML = PRODUCTOS.map((p) => `
+    <li class="product" data-cat="${esc(p.categoria)}">
+      <div class="product-img"><img src="${esc(p.foto)}" alt="${esc(p.nombre)}" width="700" height="875" loading="lazy"></div>
+      <div class="product-body">
+        <p class="product-cat">${esc(CATEGORIAS[p.categoria] || p.categoria)} <span>${esc(p.ref)}</span></p>
+        <h2>${esc(p.nombre)}</h2>
+        <dl>
+          <div><dt>Tela</dt><dd>${esc(p.tela)}</dd></div>
+          <div><dt>Tallas</dt><dd>${esc(p.tallas)}</dd></div>
+        </dl>
+        <ul class="swatches" aria-label="Colores de ejemplo">${p.colores.map((c) => `<li style="--c:${esc(c)}" title="${esc(c)}"></li>`).join("")}</ul>
+        <a class="btn btn-line" target="_blank" rel="noopener"
+           href="${wa(`Hola TEW Confecciones, quiero cotizar el modelo ${p.nombre} (${p.ref}).`)}">Cotizar este modelo</a>
+      </div>
+    </li>`).join("");
 
-function draw() {
-  if (reduce) { paths.forEach((p) => (p.style.strokeDashoffset = 0)); return; }
-  const H = document.documentElement.scrollHeight;
-  const prog = Math.min(1, (scrollY + innerHeight * 0.85) / H);
-  paths.forEach((p) => (p.style.strokeDashoffset = len * (1 - prog)));
-}
+  const cats = Object.keys(CATEGORIAS).filter((k) => k === "todos" || PRODUCTOS.some((p) => p.categoria === k));
+  filters.innerHTML = cats.map((k) => `<button type="button" data-cat="${k}">${esc(CATEGORIAS[k])}</button>`).join("");
 
-addEventListener("scroll", () => requestAnimationFrame(draw), { passive: true });
-addEventListener("resize", () => requestAnimationFrame(build));
-document.fonts.ready.then(build);
-addEventListener("load", build);
-
-// ---- Process row lights step by step as it comes into view ----
-const steps = [...document.querySelectorAll("#steps li")];
-if (reduce || !("IntersectionObserver" in window)) {
-  steps.forEach((s) => s.classList.add("on"));
-} else {
-  new IntersectionObserver((ents, obs) => {
-    ents.forEach((en) => {
-      if (!en.isIntersecting) return;
-      steps.forEach((s, i) => setTimeout(() => s.classList.add("on"), i * 260));
-      obs.disconnect();
+  const apply = (cat) => {
+    if (!cats.includes(cat)) cat = "todos";
+    let n = 0;
+    list.querySelectorAll(".product").forEach((li) => {
+      const show = cat === "todos" || li.dataset.cat === cat;
+      li.hidden = !show; if (show) n++;
     });
-  }, { threshold: 0.35 }).observe(document.getElementById("steps"));
+    filters.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
+    count.textContent = `${n} ${n === 1 ? "modelo" : "modelos"}`;
+  };
+  filters.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    history.replaceState(null, "", b.dataset.cat === "todos" ? location.pathname : `#${b.dataset.cat}`);
+    apply(b.dataset.cat);
+  });
+  addEventListener("hashchange", () => apply(location.hash.slice(1)));
+  apply(location.hash.slice(1));
 }

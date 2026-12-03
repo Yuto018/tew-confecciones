@@ -4,172 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TEW Confecciones · Confección de prendas para marcas y empresas</title>
-<meta name="description" content="TEW Confecciones produce prendas por pedido para marcas y empresas: polos, camisas, casacas, pantalones, buzos y uniformes. Cotiza tu pedido por WhatsApp.">
-<meta name="theme-color" content="#3A2420">
-<link rel="icon" type="image/svg+xml" href="logos/final/icono.svg">
-<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=7">
+<meta name="description" content="TEW Confecciones produce prendas por pedido para marcas y empresas: polos, camisas, casacas, buzos, pantalones y uniformes. Cotiza tu pedido por WhatsApp.">
+<meta name="theme-color" content="#F1F0E2">
+<link rel="icon" type="image/svg+xml" href="logos/final/icono-palo.svg">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <pattern id="wrap" width="6" height="3" patternUnits="userSpaceOnUse">
-      <rect y="2.2" width="6" height=".8" fill="#000" opacity=".16"/>
-    </pattern>
-    <linearGradient id="shade" x1="0" x2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
-      <stop offset=".35" stop-color="#fff" stop-opacity="0"/>
-      <stop offset=".8" stop-color="#000" stop-opacity=".18"/>
-    </linearGradient>
-    <symbol id="cone" viewBox="0 0 80 160">
-      <rect x="35" y="0" width="10" height="16" rx="2" fill="#E9DFC9"/>
-      <path d="M30 14h20l22 128H8z" fill="currentColor"/>
-      <path d="M30 14h20l22 128H8z" fill="url(#wrap)"/>
-      <path d="M30 14h20l22 128H8z" fill="url(#shade)"/>
-      <rect x="4" y="140" width="72" height="14" rx="3" fill="#E9DFC9"/>
-      <rect x="4" y="150" width="72" height="4" rx="2" fill="#000" opacity=".12"/>
-    </symbol>
-  </defs>
-</svg>
-
-<svg class="thread" id="thread" aria-hidden="true"><path class="thread-shadow"/><path class="thread-core"/></svg>
-
 <header class="top">
   <div class="wrap top-in">
-    <a class="mark" href="#inicio"><img src="logos/final/logo-web-cherry.svg" alt="TEW Confecciones, inicio" width="118" height="46"></a>
+    <a class="mark" href="index.html"><img src="logos/final/logo-web-crema.svg" alt="TEW Confecciones, inicio" width="118" height="46"></a>
     <nav aria-label="Principal">
-      <a href="#prendas">Prendas</a>
-      <a href="#proceso">Proceso</a>
-      <a href="#ficha">Producción</a>
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a class="hide-sm" href="#proceso">Proceso</a>
       <a class="nav-cta" href="#cotizar">Cotizar</a>
     </nav>
   </div>
 </header>
 
-<main id="inicio">
+<main>
 
-<section class="hero field-indigo">
+<section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <h1>Confeccionamos la ropa de tu&nbsp;marca.</h1>
+      <h1>Confeccionamos la ropa de <em>tu marca</em>.</h1>
       <p class="lede">Producción de prendas por pedido para marcas y empresas. Del molde a la caja, en nuestro propio taller.</p>
-
-      <div class="rack" role="presentation">
-        <svg class="cone" style="color:#F1E5D8" data-cone="crudo"><use href="#cone"/></svg>
-        <svg class="cone" style="color:#E8B9C1" data-cone="maiz" data-thread="start"><use href="#cone"/></svg>
-        <svg class="cone" style="color:#8F263B" data-cone="granate"><use href="#cone"/></svg>
-        <svg class="cone" style="color:#704638" data-cone="pino"><use href="#cone"/></svg>
-        <svg class="cone" style="color:#C5949C" data-cone="celeste"><use href="#cone"/></svg>
-        <svg class="cone" style="color:#CDB8A5" data-cone="negro"><use href="#cone"/></svg>
+      <div class="actions">
+        <a class="btn btn-primary" href="catalogo.html">Ver catálogo</a>
+        <a class="btn-text" href="#cotizar">Cotizar un pedido</a>
       </div>
+      <p class="services">Confección completa <span aria-hidden="true">·</span> Maquila <span aria-hidden="true">·</span> Uniformes corporativos</p>
     </div>
-
-    <form class="label quote" id="cotizar" aria-labelledby="q-title">
-      <div class="label-head">
-        <h2 id="q-title">Cotiza tu pedido</h2>
-        <span class="lot" aria-hidden="true">HILO&nbsp;<b id="order-no">01</b></span>
-      </div>
-
-      <fieldset class="chips">
-        <legend>Prenda</legend>
-        <label><input type="radio" name="prenda" value="Polos" data-color="#E8B9C1" data-cone="maiz" checked><span>Polos</span></label>
-        <label><input type="radio" name="prenda" value="Camisas" data-color="#C5949C" data-cone="celeste"><span>Camisas</span></label>
-        <label><input type="radio" name="prenda" value="Casacas" data-color="#704638" data-cone="pino"><span>Casacas</span></label>
-        <label><input type="radio" name="prenda" value="Pantalones" data-color="#CDB8A5" data-cone="negro"><span>Pantalones</span></label>
-        <label><input type="radio" name="prenda" value="Buzos" data-color="#8F263B" data-cone="granate"><span>Buzos</span></label>
-        <label><input type="radio" name="prenda" value="Uniformes" data-color="#F1E5D8" data-cone="crudo"><span>Uniformes</span></label>
-      </fieldset>
-
-      <div class="row2">
-        <label class="field">
-          <span>Cantidad aproximada</span>
-          <input type="number" name="cantidad" inputmode="numeric" min="1" step="1" placeholder="Ej. 500">
-        </label>
-        <label class="field">
-          <span>Empresa o marca</span>
-          <input type="text" name="empresa" autocomplete="organization" placeholder="Nombre de tu marca">
-        </label>
-      </div>
-      <label class="field">
-        <span>Detalle <i>(opcional)</i></span>
-        <input type="text" name="detalle" placeholder="Tela, colores, tallas, fecha que necesitas">
-      </label>
-
-      <p class="error" id="q-error" role="alert" hidden></p>
-
-      <button class="btn btn-send" type="submit">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-        Enviar por WhatsApp
-      </button>
-      <p class="fine">Se abre WhatsApp con tu pedido ya escrito. Tú decides si lo envías.</p>
-    </form>
+    <div class="hero-media">
+      <img class="hero-main" src="https://images.unsplash.com/photo-1580682312385-e94d8de1cf3c?w=900&h=1150&fit=crop&q=75&auto=format" alt="Camisas en tonos neutros colgadas en un perchero" width="900" height="1150" fetchpriority="high">
+      <img class="hero-inset" src="https://images.unsplash.com/photo-1641320197434-6ae0ca235048?w=480&h=480&fit=crop&q=75&auto=format" alt="Manos cosiendo una prenda en una máquina de coser" width="480" height="480">
+    </div>
   </div>
 </section>
 
-<section class="field-maiz" id="prendas" aria-labelledby="p-title">
+<section class="prendas" id="prendas" aria-labelledby="p-title">
   <div class="wrap">
-    <div class="sec-head" data-thread="right">
-      <h2 id="p-title">Lo que sale de nuestras máquinas</h2>
-      <p>Producimos con tu diseño, tu tela o la nuestra. Cada línea de producción lleva su propio hilo.</p>
+    <div class="sec-head row">
+      <div>
+        <h2 id="p-title">Lo que confeccionamos</h2>
+        <p>Producimos con tu diseño, tu tela o la nuestra, con el acabado que tu marca necesita.</p>
+      </div>
+      <a class="btn-text" href="catalogo.html">Ver el catálogo completo</a>
     </div>
 
-    <ul class="spools">
-      <li>
-        <svg class="mini" style="color:#E8B9C1"><use href="#cone"/></svg>
-        <div><h3>Polos y camisetas</h3><p>Cuello redondo, cuello V, piqué, manga larga. Estampado o bordado.</p></div>
-        <span class="code">HILO&nbsp;01</span>
-      </li>
-      <li>
-        <svg class="mini" style="color:#C5949C"><use href="#cone"/></svg>
-        <div><h3>Camisas y blusas</h3><p>Oxford, popelina, denim liviano. Para oficina o para tu colección.</p></div>
-        <span class="code">HILO&nbsp;02</span>
-      </li>
-      <li>
-        <svg class="mini" style="color:#704638"><use href="#cone"/></svg>
-        <div><h3>Casacas y chaquetas</h3><p>Cortavientos, acolchadas, de drill. Con forro y cierres a elección.</p></div>
-        <span class="code">HILO&nbsp;03</span>
-      </li>
-      <li>
-        <svg class="mini" style="color:#CDB8A5"><use href="#cone"/></svg>
-        <div><h3>Pantalones y joggers</h3><p>Drill, gabardina, french terry. Tallas regulares y especiales.</p></div>
-        <span class="code">HILO&nbsp;04</span>
-      </li>
-      <li>
-        <svg class="mini" style="color:#8F263B"><use href="#cone"/></svg>
-        <div><h3>Buzos y polerones</h3><p>Con capucha, cuello redondo, frisa o french terry.</p></div>
-        <span class="code">HILO&nbsp;05</span>
-      </li>
-      <li>
-        <svg class="mini" style="color:#F1E5D8"><use href="#cone"/></svg>
-        <div><h3>Uniformes corporativos</h3><p>Para empresas, colegios, restaurantes y equipos de trabajo.</p></div>
-        <span class="code">HILO&nbsp;06</span>
-      </li>
+    <ul class="tiles">
+      <li><a href="catalogo.html#polos">
+        <img src="https://images.unsplash.com/photo-1671438118097-479e63198629?w=640&h=800&fit=crop&q=75&auto=format" alt="Polo blanco colgado en un perchero de madera" width="640" height="800" loading="lazy">
+        <h3>Polos y camisetas</h3><p>Piqué, jersey, cuello redondo o V.</p></a></li>
+      <li><a href="catalogo.html#camisas">
+        <img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?w=640&h=800&fit=crop&q=75&auto=format" alt="Camisa blanca abotonada en una percha" width="640" height="800" loading="lazy">
+        <h3>Camisas y blusas</h3><p>Oxford, popelina y denim liviano.</p></a></li>
+      <li><a href="catalogo.html#casacas">
+        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=640&h=800&fit=crop&q=75&auto=format" alt="Casaca bomber color camel sostenida en una percha" width="640" height="800" loading="lazy">
+        <h3>Casacas y chaquetas</h3><p>Bomber, acolchadas, cortavientos y drill.</p></a></li>
+      <li><a href="catalogo.html#buzos">
+        <img src="https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=640&h=800&fit=crop&q=75&auto=format" alt="Polerón blanco con capucha colgado junto a una casaca denim" width="640" height="800" loading="lazy">
+        <h3>Buzos y joggers</h3><p>French terry y frisa, con o sin capucha.</p></a></li>
+      <li><a href="catalogo.html#uniformes">
+        <img src="https://images.unsplash.com/photo-1579705625203-9e335af5abc7?w=640&h=800&fit=crop&q=75&auto=format" alt="Equipo de cocina con chaquetas de chef blancas y mandiles" width="640" height="800" loading="lazy">
+        <h3>Uniformes corporativos</h3><p>Empresas, restaurantes, colegios y equipos.</p></a></li>
+      <li><a href="catalogo.html#camisas">
+        <img src="https://images.unsplash.com/photo-1767631338127-8cd80ee2f9df?w=640&h=800&fit=crop&q=75&auto=format" alt="Mujer con blusa blanca y pantalón negro de pierna ancha" width="640" height="800" loading="lazy">
+        <h3>Colecciones para marcas</h3><p>Producción de tu línea, modelo por modelo.</p></a></li>
     </ul>
   </div>
 </section>
 
-<section class="field-granate" id="proceso" aria-labelledby="pr-title">
-  <div class="wrap">
-    <div class="sec-head" data-thread="left">
-      <h2 id="pr-title">Un pedido, una sola costura</h2>
-      <p>Así avanza tu orden por el taller. Sabes en qué paso está en todo momento.</p>
-    </div>
-
-    <ol class="steps" id="steps">
-      <li><span class="n">1</span><h3>Ficha técnica</h3><p>Revisamos tu diseño, medidas y tallas, o lo armamos contigo.</p></li>
-      <li><span class="n">2</span><h3>Muestra</h3><p>Confeccionamos una prenda de prueba para que la apruebes.</p></li>
-      <li><span class="n">3</span><h3>Corte</h3><p>Tendido y corte de la tela según el molde aprobado.</p></li>
-      <li><span class="n">4</span><h3>Confección</h3><p>Costura en línea de producción, prenda por prenda.</p></li>
-      <li><span class="n">5</span><h3>Acabado</h3><p>Control de calidad, planchado, etiquetado y doblado.</p></li>
-      <li data-thread="mid"><span class="n">6</span><h3>Entrega</h3><p>Empacado por talla y modelo, listo para tu tienda o tu equipo.</p></li>
-    </ol>
+<section class="band" aria-label="Nuestra forma de trabajar">
+  <img src="https://images.unsplash.com/photo-1620763049710-ebd6432782df?w=1800&h=900&fit=crop&q=70&auto=format" alt="" width="1800" height="900" loading="lazy">
+  <div class="wrap band-in">
+    <p class="band-quote">Tu diseño, <em>nuestra costura.</em></p>
   </div>
 </section>
 
-<section class="field-pino" id="ficha" aria-labelledby="f-title">
+<section class="proceso" id="proceso" aria-labelledby="pr-title">
+  <div class="wrap proceso-in">
+    <figure class="proceso-media">
+      <img src="https://images.unsplash.com/photo-1536867520774-5b4f2628a69b?w=800&h=1000&fit=crop&q=75&auto=format" alt="Cinta métrica y tijeras sobre una tela satinada" width="800" height="1000" loading="lazy">
+    </figure>
+    <div>
+      <div class="sec-head">
+        <h2 id="pr-title">Un pedido, una sola costura</h2>
+        <p>Así avanza tu orden por el taller. Sabes en qué paso está en todo momento.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><div><h3>Ficha técnica</h3><p>Revisamos tu diseño, medidas y tallas, o lo armamos contigo.</p></div></li>
+        <li><span class="n">02</span><div><h3>Muestra</h3><p>Confeccionamos una prenda de prueba para que la apruebes.</p></div></li>
+        <li><span class="n">03</span><div><h3>Corte</h3><p>Tendido y corte de la tela según el molde aprobado.</p></div></li>
+        <li><span class="n">04</span><div><h3>Confección</h3><p>Costura en línea de producción, prenda por prenda.</p></div></li>
+        <li><span class="n">05</span><div><h3>Acabado</h3><p>Control de calidad, planchado, etiquetado y doblado.</p></div></li>
+        <li><span class="n">06</span><div><h3>Entrega</h3><p>Empacado por talla y modelo, listo para tu tienda o tu equipo.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ficha" id="ficha" aria-labelledby="f-title">
   <div class="wrap ficha-in">
-    <div class="sec-head" data-thread="right">
+    <div class="sec-head">
       <h2 id="f-title">Ficha de producción</h2>
       <p>Lo que necesitas saber antes de hacer tu pedido.</p>
     </div>
@@ -183,19 +123,44 @@
   </div>
 </section>
 
-<section class="close field-crudo" aria-labelledby="c-title">
-  <div class="wrap close-in">
-    <h2 id="c-title" data-thread="end">¿Tienes un pedido en&nbsp;mente?</h2>
-    <p>Cuéntanos qué prenda, cuántas unidades y para cuándo. Te respondemos con una propuesta de precio y plazo.</p>
-    <div class="close-actions">
-      <a class="btn btn-ink" href="#cotizar">Cotizar mi pedido</a>
-      <a class="btn btn-line" id="wa-direct" href="#">Escribir por WhatsApp</a>
+<section class="cotizar" id="cotizar" aria-labelledby="c-title">
+  <div class="wrap cotizar-in">
+    <div class="cotizar-copy">
+      <h2 id="c-title">¿Tienes un pedido en mente?</h2>
+      <p>Cuéntanos qué prenda, cuántas unidades y para cuándo. Te respondemos con una propuesta de precio y plazo.</p>
+      <ul class="contact">
+        <li><span>WhatsApp</span><b class="ph">[+51 900 000 000]</b></li>
+        <li><span>Correo</span><b class="ph">[ventas@tewconfecciones.com]</b></li>
+        <li><span>Horario</span><b class="ph">[Lun a sáb, 8:00 a 18:00]</b></li>
+      </ul>
     </div>
-    <ul class="contact">
-      <li><span>WhatsApp</span><b class="ph">[+51 900 000 000]</b></li>
-      <li><span>Correo</span><b class="ph">[ventas@tewconfecciones.com]</b></li>
-      <li><span>Horario</span><b class="ph">[Lun a sáb, 8:00 a 18:00]</b></li>
-    </ul>
+
+    <form class="quote" id="quote" aria-labelledby="q-title" novalidate>
+      <h3 id="q-title">Cotiza tu pedido</h3>
+      <fieldset class="chips">
+        <legend>Prenda</legend>
+        <label><input type="radio" name="prenda" value="Polos" checked><span>Polos</span></label>
+        <label><input type="radio" name="prenda" value="Camisas"><span>Camisas</span></label>
+        <label><input type="radio" name="prenda" value="Casacas"><span>Casacas</span></label>
+        <label><input type="radio" name="prenda" value="Pantalones"><span>Pantalones</span></label>
+        <label><input type="radio" name="prenda" value="Buzos"><span>Buzos</span></label>
+        <label><input type="radio" name="prenda" value="Uniformes"><span>Uniformes</span></label>
+      </fieldset>
+      <div class="row2">
+        <label class="field"><span>Cantidad aproximada</span>
+          <input type="number" name="cantidad" inputmode="numeric" min="1" step="1" placeholder="Ej. 500"></label>
+        <label class="field"><span>Empresa o marca</span>
+          <input type="text" name="empresa" autocomplete="organization" placeholder="Nombre de tu marca"></label>
+      </div>
+      <label class="field"><span>Detalle <i>(opcional)</i></span>
+        <input type="text" name="detalle" placeholder="Tela, colores, tallas, fecha que necesitas"></label>
+      <p class="error" id="q-error" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        Enviar por WhatsApp
+      </button>
+      <p class="fine">Se abre WhatsApp con tu pedido ya escrito. Tú decides si lo envías.</p>
+    </form>
   </div>
 </section>
 
@@ -203,11 +168,12 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <img class="mark-foot" src="logos/final/logo-horizontal-cherry.svg" alt="TEW Confecciones" width="96" height="38">
-    <span>© <span id="yr">2026</span> TEW Confecciones</span>
+    <img class="mark-foot" src="logos/final/logo-web-palo-oscuro.svg" alt="TEW Confecciones" width="118" height="46">
+    <nav aria-label="Pie de página"><a href="index.html">Inicio</a><a href="catalogo.html">Catálogo</a><a href="#cotizar">Cotizar</a></nav>
+    <span>© <span class="js-year">2026</span> TEW Confecciones · Fotos referenciales de Unsplash</span>
   </div>
 </footer>
 
-<script src="main.js?v=7"></script>
+<script src="main.js?v=8"></script>
 </body>
 </html>

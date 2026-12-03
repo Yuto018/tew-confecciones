@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo · TEW Confecciones</title>
+<meta name="description" content="Catálogo de prendas que confecciona TEW Confecciones para marcas y empresas: polos, camisas, casacas, buzos y uniformes. Cotiza cualquier modelo por WhatsApp.">
+<meta name="theme-color" content="#F1F0E2">
+<link rel="icon" type="image/svg+xml" href="logos/final/icono-palo.svg">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="styles.css?v=8">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="index.html"><img src="logos/final/logo-web-crema.svg" alt="TEW Confecciones, inicio" width="118" height="46"></a>
+    <nav aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html" aria-current="page">Catálogo</a>
+      <a class="hide-sm" href="index.html#proceso">Proceso</a>
+      <a class="nav-cta" href="index.html#cotizar">Cotizar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="cat-hero">
+    <div class="wrap">
+      <h1>Catálogo</h1>
+      <p class="lede">Modelos que confeccionamos para marcas y empresas. Cada uno se puede hacer con tu tela, tus colores, tus tallas y tu logo.</p>
+    </div>
+  </section>
+
+  <section class="cat" aria-label="Prendas del catálogo">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filtrar por tipo de prenda" id="filters"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul class="products" id="products"></ul>
+      <p class="note">Fotos referenciales. Los colores y telas mostrados son ejemplos: confeccionamos en la tela y el color que elijas.</p>
+    </div>
+  </section>
+
+  <section class="cat-close">
+    <div class="wrap cat-close-in">
+      <h2>¿No encuentras el modelo que buscas?</h2>
+      <p>Confeccionamos tu propio diseño. Envíanos una foto o la ficha técnica y te cotizamos.</p>
+      <a class="btn btn-primary" href="index.html#cotizar">Cotizar mi diseño</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img class="mark-foot" src="logos/final/logo-web-palo-oscuro.svg" alt="TEW Confecciones" width="118" height="46">
+    <nav aria-label="Pie de página"><a href="index.html">Inicio</a><a href="catalogo.html">Catálogo</a><a href="index.html#cotizar">Cotizar</a></nav>
+    <span>© <span class="js-year">2026</span> TEW Confecciones · Fotos referenciales de Unsplash</span>
+  </div>
+</footer>
+
+<script src="productos.js?v=8"></script>
+<script src="main.js?v=8"></script>
+</body>
+</html>
