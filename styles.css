@@ -205,3 +205,10 @@ h1 { font-size: clamp(3rem, 7vw, 6rem); line-height: 1; }
 .foot nav { display: flex; gap: 1.5rem; letter-spacing: .1em; text-transform: uppercase; font-size: .78rem; }
 .foot nav a { text-decoration: none; }
 .foot nav a:hover { color: var(--blush); }
+
+/* ---------- Perfil empresarial ---------- */
+.perfil-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; margin-top: 2rem; }
+.perfil-view { background: #E6DED5; padding-block: clamp(1.5rem, 4vw, 3.5rem); }
+.perfil-view iframe { display: block; width: 100%; max-width: 794px; height: 8000px; margin: 0 auto; border: 0; }
+.top .mark { flex-shrink: 0; }
+@media (max-width: 400px) { .top nav { gap: .8rem; letter-spacing: .06em; } .top nav .nav-cta { padding: .75rem .9rem; } .mark img { width: auto; height: 36px; } }

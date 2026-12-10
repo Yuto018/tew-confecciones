@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>TEW Confecciones · CV empresarial</title>
+<!--
+  CV EMPRESARIAL · TEW CONFECCIONES
+  Los textos entre [corchetes] y con borde punteado son espacios por completar.
+  Para guardarlo como PDF: abrir en Chrome o Edge → Ctrl + P → "Guardar como PDF",
+  tamaño A4, márgenes "Ninguno" y activar "Gráficos de fondo".
+-->
+<style>
+@font-face { font-family: "Bodoni Moda"; font-weight: 400 900; src: url("../assets/fonts/bodoni-moda-latin.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; src: url("../assets/fonts/archivo-latin.woff2") format("woff2"); }
+
+:root {
+  --crema: #F1F0E2; --palo: #A45A6C; --palo-osc: #7E3F50;
+  --cherry: #8F263B; --mocha: #704638; --blush: #E8B9C1; --latte: #F1E5D8;
+  --ink: #2E1B17; --ink-soft: #5E4840; --line: rgb(46 27 23 / .16);
+  --serif: "Bodoni Moda", Georgia, serif; --sans: "Archivo", system-ui, sans-serif;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #d9d3cc; font: 400 10pt/1.55 var(--sans); color: var(--ink); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; line-height: 1.05; }
+h2 { font-size: 30pt; margin-bottom: 8mm; }
+h2 em, h1 em { font-style: normal; color: var(--palo); }
+h3 { font-size: 14pt; margin-bottom: 2.5mm; }
+p { margin: 0 0 3.5mm; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.page {
+  width: 210mm; height: 297mm; margin: 10mm auto; position: relative; overflow: hidden;
+  background: var(--crema); padding: 20mm 20mm 24mm; box-shadow: 0 10px 40px rgb(0 0 0 / .18);
+  page-break-after: always; break-after: page;
+}
+@media print { body { background: none; zoom: 1 !important; } .page { margin: 0; box-shadow: none; } }
+.embed body { background: transparent; }
+.embed .page { margin: 0 auto 20px; box-shadow: 0 8px 28px rgb(46 27 23 / .14); }
+
+.kicker { font: 600 7.5pt/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--palo-osc); margin-bottom: 5mm; display: flex; align-items: center; gap: 3mm; }
+.kicker::before { content: ""; width: 10mm; height: 1px; background: currentColor; }
+.foot { position: absolute; left: 20mm; right: 20mm; bottom: 10mm; display: flex; justify-content: space-between;
+  font: 500 7pt/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 3.5mm; }
+.lede { font-size: 11.5pt; line-height: 1.6; color: var(--ink-soft); }
+
+.mark { position: absolute; top: 13mm; right: 20mm; width: 32mm; height: auto; }
+
+/* Espacios por completar */
+.ph { background: rgb(255 255 255 / .6); outline: 1px dashed var(--palo-osc); outline-offset: 1px; padding: 0 1.2mm; color: var(--palo-osc); font-style: normal; }
+.dark .ph { background: rgb(255 255 255 / .08); outline-color: var(--blush); color: var(--blush); }
+.ph-box { border: 1px dashed var(--palo-osc); display: grid; place-items: center; text-align: center; color: var(--palo-osc);
+  font: 600 7pt/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; background: rgb(255 255 255 / .45); }
+
+/* ---------- 1. Portada ---------- */
+.cover { padding: 0; background: var(--ink); color: var(--crema); }
+.cover .photo { position: absolute; inset: 0 0 0 38%; }
+.cover .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 0%, rgb(46 27 23 / .2) 45%, rgb(46 27 23 / .1)); }
+.cover .in { position: relative; height: 100%; padding: 22mm 20mm; display: flex; flex-direction: column; }
+.cover .logo { width: 62mm; height: auto; }
+.cover .titles { margin-top: auto; max-width: 120mm; }
+.cover .kicker { color: var(--blush); }
+.cover h1 { font-size: 50pt; line-height: .98; margin-bottom: 8mm; }
+.cover h1 em { color: var(--blush); }
+.cover .sub { font-size: 12pt; color: rgb(241 240 226 / .78); max-width: 95mm; }
+.cover .meta { margin-top: 18mm; display: flex; gap: 12mm; font: 500 7.5pt/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgb(241 240 226 / .7); }
+.cover .meta b { display: block; color: var(--crema); font-weight: 600; }
+
+/* ---------- 2. Quiénes somos ---------- */
+.about { display: grid; grid-template-columns: 1fr 62mm; gap: 12mm; }
+.about .pic { height: 84mm; }
+.about p:last-child { margin-bottom: 0; }
+.mvv { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm 10mm; margin-top: 4mm; padding-top: 5mm; border-top: 1px solid var(--line); }
+.mvv p { font-size: 9.5pt; color: var(--ink-soft); }
+.values { display: flex; flex-wrap: wrap; gap: 2mm; }
+.values span { border: 1px solid var(--palo); color: var(--palo-osc); padding: 1.2mm 3mm; font: 600 7.5pt/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.data { margin-top: 5mm; background: var(--latte); padding: 5mm 9mm 4mm; }
+.data h3 { margin-bottom: 1mm; }
+.data h3 { font-size: 12pt; }
+dl.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 10mm; margin: 0; }
+dl.grid div { display: flex; justify-content: space-between; gap: 4mm; padding: 1.6mm 0; border-bottom: 1px solid var(--line); font-size: 9pt; }
+dl.grid dt { color: var(--ink-soft); }
+dl.grid dd { margin: 0; font-weight: 600; text-align: right; }
+
+/* ---------- 3. Servicios y prendas ---------- */
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-bottom: 14mm; }
+.svc { border-top: 2px solid var(--palo); padding-top: 4mm; }
+.svc .n { font: 500 22pt/1 var(--serif); color: var(--palo); margin-bottom: 3mm; }
+.svc p { font-size: 9pt; color: var(--ink-soft); }
+.lines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.line .pic { height: 56mm; margin-bottom: 3mm; }
+.line h3 { font-size: 12pt; margin-bottom: 1mm; }
+.line p { font-size: 8.5pt; color: var(--ink-soft); margin: 0; }
+
+/* ---------- 4. Capacidad ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--palo); color: var(--crema); margin: 0 -20mm 10mm; padding: 9mm 20mm; }
+.stats div { padding-right: 4mm; }
+.stats div + div { border-left: 1px solid rgb(241 240 226 / .3); padding-left: 5mm; }
+.stats b { display: block; font: 500 20pt/1.1 var(--serif); margin-bottom: 2mm; }
+.stats b .ph { font-size: 13pt; }
+.stats span { font: 600 7pt/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+.stats .ph { background: rgb(255 255 255 / .12); outline-color: var(--crema); color: var(--crema); }
+.two { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10mm; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+th { text-align: left; font: 600 7pt/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); padding: 0 0 2.5mm; border-bottom: 1px solid var(--ink); }
+td { padding: 2.3mm 0; border-bottom: 1px solid var(--line); }
+td:last-child, th:last-child { text-align: right; }
+.terms div { padding: 3mm 0; border-bottom: 1px solid var(--line); font-size: 9pt; display: flex; justify-content: space-between; gap: 4mm; }
+.terms div span:first-child { color: var(--ink-soft); }
+.terms div span:last-child { font-weight: 600; text-align: right; }
+.plant { height: 52mm; margin-top: 8mm; }
+
+/* ---------- 5. Proceso y calidad ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10mm 8mm; margin-bottom: 14mm; counter-reset: s; }
+.step { padding-top: 3.5mm; border-top: 1px solid var(--ink); }
+.step::before { counter-increment: s; content: "0" counter(s); display: block; font: 500 15pt/1 var(--serif); color: var(--palo); margin-bottom: 2.5mm; }
+.step h3 { font-size: 11.5pt; margin-bottom: 1.5mm; }
+.step p { font-size: 8.5pt; color: var(--ink-soft); margin: 0; }
+.quality { display: grid; grid-template-columns: 70mm 1fr; gap: 10mm; background: var(--blush); margin: 0 -20mm; padding: 14mm 20mm; }
+.quality li { padding: 3mm 0 3mm 6mm !important; }
+.quality .pic { height: 100%; min-height: 90mm; }
+.quality ul { margin: 0; padding: 0; list-style: none; }
+.quality li { padding: 2.2mm 0 2.2mm 6mm; border-bottom: 1px solid rgb(46 27 23 / .14); font-size: 9pt; position: relative; }
+.quality li::before { content: ""; position: absolute; left: 0; top: 4.2mm; width: 2.5mm; height: 1px; background: var(--cherry); }
+
+/* ---------- 6. Clientes y experiencia ---------- */
+.logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-bottom: 11mm; }
+.logos .ph-box { height: 26mm; }
+.certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 10mm; }
+.cert { background: var(--latte); padding: 6mm; }
+.cert h3 { font-size: 11pt; }
+.cert p { font-size: 8.5pt; color: var(--ink-soft); margin: 0; }
+.quote-box { margin-top: 14mm; border-left: 2px solid var(--palo); padding: 1mm 0 1mm 7mm; }
+.quote-box p { font: 500 13pt/1.45 var(--serif); margin-bottom: 3mm; }
+.quote-box p .ph { font: inherit; }
+.quote-box > span { font: 600 7pt/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* ---------- 7. Contacto ---------- */
+.dark { background: var(--mocha); color: var(--crema); display: flex; flex-direction: column; }
+.dark .kicker { color: var(--blush); }
+.dark .foot { color: rgb(241 240 226 / .6); border-color: rgb(241 240 226 / .2); }
+.team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-bottom: 12mm; }
+.person .ph-box { height: 62mm; margin-bottom: 3mm; border-color: var(--blush); color: var(--blush); background: rgb(255 255 255 / .05); }
+.person h3 { font-size: 12pt; margin-bottom: 1mm; }
+.person p { font-size: 8.5pt; margin: 0; color: rgb(241 240 226 / .72); }
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; border-top: 1px solid rgb(241 240 226 / .25); }
+.contact div { padding: 5mm 0; border-bottom: 1px solid rgb(241 240 226 / .25); }
+.contact small { display: block; font: 600 7pt/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--blush); margin-bottom: 1mm; }
+.contact span { font-size: 10.5pt; }
+.closing { margin-top: auto; margin-bottom: 8mm; display: flex; justify-content: space-between; align-items: end; gap: 10mm; }
+.closing h2 { font-size: 26pt; margin: 0; max-width: 110mm; }
+.closing h2 em { color: var(--blush); }
+.closing img { width: 50mm; height: auto; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. PORTADA ============ -->
+<section class="page cover">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1580682312385-e94d8de1cf3c?w=1400&h=2000&fit=crop&q=80&auto=format" alt=""></div>
+  <div class="in">
+    <img class="logo" src="../logos/final/logo-web-palo-oscuro.svg" alt="TEW Confecciones">
+    <div class="titles">
+      <div class="kicker">Perfil corporativo · <span class="ph">[Año]</span></div>
+      <h1>Confeccionamos la ropa de <em>tu marca</em>.</h1>
+      <p class="sub">Taller de confección para marcas y empresas: polos, camisas, casacas, buzos y uniformes, del molde a la prenda terminada.</p>
+      <div class="meta">
+        <div><b>Desde</b>2019</div>
+        <div><b>Ubicación</b>San Juan de Lurigancho, Lima</div>
+        <div><b>Web</b>yuto018.github.io/tew-confecciones</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. QUIÉNES SOMOS ============ -->
+<section class="page">
+  <img class="mark" src="../logos/final/logo-web-crema.svg" alt="TEW Confecciones">
+  <div class="kicker">01 · Quiénes somos</div>
+  <div class="about">
+    <div>
+      <h2>Costura con oficio, <em>a escala de marca</em>.</h2>
+      <p class="lede">TEW Confecciones es un taller de confección de prendas de vestir que inició actividades en 2019 en San Juan de Lurigancho, Lima. Producimos para marcas de ropa, empresas e instituciones que necesitan prendas bien hechas, entregadas a tiempo y con un acabado que represente su nombre.</p>
+      <p>Trabajamos con el diseño del cliente o lo desarrollamos juntos: molde, muestra, corte, costura, acabado y empaque. También ofrecemos servicio de maquila (solo costura) cuando el cliente entrega la tela cortada. <span class="ph">[Agregar una frase sobre la historia: quién la fundó y cómo empezó]</span></p>
+    </div>
+    <div class="pic"><img src="https://images.unsplash.com/photo-1641320197434-6ae0ca235048?w=600&h=900&fit=crop&q=80&auto=format" alt=""></div>
+  </div>
+
+  <div class="mvv">
+    <div>
+      <h3>Misión</h3>
+      <p>Confeccionar prendas de calidad constante para marcas y empresas, cumpliendo plazos y cuidando cada costura como si llevara nuestro nombre. <span class="ph">[ajustar]</span></p>
+    </div>
+    <div>
+      <h3>Visión</h3>
+      <p>Ser al <span class="ph">[año]</span> el taller de confección de referencia en <span class="ph">[región]</span> para marcas que buscan un socio de producción confiable. <span class="ph">[ajustar]</span></p>
+    </div>
+    <div>
+      <h3>Valores</h3>
+      <div class="values"><span>Puntualidad</span><span>Calidad</span><span>Transparencia</span><span>Trabajo en equipo</span><span>Mejora continua</span></div>
+    </div>
+    <div>
+      <h3>Por qué elegirnos</h3>
+      <p>Un solo interlocutor durante todo el pedido, muestra aprobada antes de producir y control de calidad prenda por prenda.</p>
+    </div>
+  </div>
+
+  <div class="data">
+    <h3>Datos generales</h3>
+    <dl class="grid">
+      <div><dt>Razón social</dt><dd>Edwin Samir Pillco Quispe</dd></div>
+      <div><dt>Nombre comercial</dt><dd>TEW Confecciones</dd></div>
+      <div><dt>RUC</dt><dd>10767754111</dd></div>
+      <div><dt>Inicio de actividades</dt><dd>2019</dd></div>
+      <div><dt>Contribuyente</dt><dd>Persona natural</dd></div>
+      <div><dt>Actividad (CIIU)</dt><dd>1410 · Prendas de vestir</dd></div>
+      <div><dt>Colaboradores</dt><dd>4</dd></div>
+      <div style="grid-column: 1 / -1"><dt>Dirección del taller</dt><dd>Mz. S1 Lt. 20, 3.ª zona Juan Pablo II, San Juan de Lurigancho, Lima</dd></div>
+    </dl>
+  </div>
+  <div class="foot"><span>TEW Confecciones</span><span>Perfil corporativo · 02</span></div>
+</section>
+
+<!-- ============ 3. SERVICIOS Y PRENDAS ============ -->
+<section class="page">
+  <img class="mark" src="../logos/final/logo-web-crema.svg" alt="TEW Confecciones">
+  <div class="kicker">02 · Servicios</div>
+  <h2>Lo que hacemos <em>por tu marca</em>.</h2>
+  <div class="services">
+    <div class="svc"><div class="n">I</div><h3>Confección completa</h3><p>Nos encargamos de todo: compra de tela e insumos, moldería, corte, costura, acabado, etiquetado y empaque.</p></div>
+    <div class="svc"><div class="n">II</div><h3>Servicio de maquila</h3><p>Tú entregas la tela o las piezas cortadas y nosotros cosemos, acabamos y entregamos listo para vender.</p></div>
+    <div class="svc"><div class="n">III</div><h3>Desarrollo de muestras</h3><p>Convertimos tu idea o ficha técnica en una muestra física para aprobar tallas, telas y acabados antes de producir.</p></div>
+  </div>
+
+  <div class="kicker">03 · Líneas de producto</div>
+  <div class="lines">
+    <div class="line"><div class="pic"><img src="https://images.unsplash.com/photo-1671438118097-479e63198629?w=500&h=440&fit=crop&q=75&auto=format" alt=""></div><h3>Polos y camisetas</h3><p>Piqué, jersey, cuello redondo, cuello camisero.</p></div>
+    <div class="line"><div class="pic"><img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?w=500&h=440&fit=crop&q=75&auto=format" alt=""></div><h3>Camisas y blusas</h3><p>Oxford, popelina, manga larga y corta.</p></div>
+    <div class="line"><div class="pic"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&h=440&fit=crop&q=75&auto=format" alt=""></div><h3>Casacas</h3><p>Bomber, acolchadas, denim, cortavientos.</p></div>
+    <div class="line"><div class="pic"><img src="https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=500&h=440&fit=crop&q=75&auto=format" alt=""></div><h3>Buzos y joggers</h3><p>Polerones con capucha, conjuntos deportivos.</p></div>
+    <div class="line"><div class="pic"><img src="https://images.unsplash.com/photo-1579705625203-9e335af5abc7?w=500&h=440&fit=crop&q=75&auto=format" alt=""></div><h3>Uniformes</h3><p>Corporativos, gastronomía, salud e industria.</p></div>
+    <div class="line"><div class="pic"><img src="https://images.unsplash.com/photo-1767631338127-8cd80ee2f9df?w=500&h=440&fit=crop&q=75&auto=format" alt=""></div><h3>Pantalones</h3><p>Drill, gabardina, cargo y de vestir.</p></div>
+  </div>
+  <div class="foot"><span>TEW Confecciones</span><span>Perfil corporativo · 03</span></div>
+</section>
+
+<!-- ============ 4. CAPACIDAD E INFRAESTRUCTURA ============ -->
+<section class="page">
+  <img class="mark" src="../logos/final/logo-web-crema.svg" alt="TEW Confecciones">
+  <div class="kicker">04 · Capacidad e infraestructura</div>
+  <h2>Un taller preparado <em>para producir</em>.</h2>
+  <div class="stats">
+    <div><b><span class="ph">[0000]</span></b><span>Prendas al mes</span></div>
+    <div><b><span class="ph">[000]</span> m²</b><span>Área de planta</span></div>
+    <div><b><span class="ph">[00]</span></b><span>Máquinas de costura</span></div>
+    <div><b>4</b><span>Colaboradores</span></div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Maquinaria</h3>
+      <table>
+        <thead><tr><th>Equipo</th><th>Cantidad</th></tr></thead>
+        <tbody>
+          <tr><td>Máquinas rectas industriales</td><td><span class="ph">[0]</span></td></tr>
+          <tr><td>Remalladoras</td><td><span class="ph">[0]</span></td></tr>
+          <tr><td>Recubridoras</td><td><span class="ph">[0]</span></td></tr>
+          <tr><td>Ojaladora y botonera</td><td><span class="ph">[0]</span></td></tr>
+          <tr><td>Cortadora vertical</td><td><span class="ph">[0]</span></td></tr>
+          <tr><td>Mesa de tendido y corte</td><td><span class="ph">[0]</span></td></tr>
+          <tr><td>Plancha industrial a vapor</td><td><span class="ph">[0]</span></td></tr>
+          <tr><td><span class="ph">[Otro equipo]</span></td><td><span class="ph">[0]</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Condiciones de trabajo</h3>
+      <div class="terms">
+        <div><span>Pedido mínimo</span><span class="ph">[000 prendas por modelo]</span></div>
+        <div><span>Plazo de muestra</span><span class="ph">[0 a 0 días]</span></div>
+        <div><span>Plazo de producción</span><span class="ph">[0 a 0 semanas]</span></div>
+        <div><span>Tallas</span><span>XS a XXL · especiales a pedido</span></div>
+        <div><span>Personalización</span><span><span class="ph">[Bordado / estampado]</span></span></div>
+        <div><span>Forma de pago</span><span class="ph">[50% adelanto, 50% entrega]</span></div>
+        <div><span>Cobertura de envío</span><span class="ph">[Ciudades / nacional]</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="plant ph-box">Foto real del taller · por agregar</div>
+  <div class="foot"><span>TEW Confecciones</span><span>Perfil corporativo · 04</span></div>
+</section>
+
+<!-- ============ 5. PROCESO Y CALIDAD ============ -->
+<section class="page">
+  <img class="mark" src="../logos/final/logo-web-crema.svg" alt="TEW Confecciones">
+  <div class="kicker">05 · Proceso</div>
+  <h2>Del boceto <em>a la caja</em>.</h2>
+  <div class="steps">
+    <div class="step"><h3>Cotización</h3><p>Revisamos el modelo, la tela, las cantidades y la fecha. Respondemos con precio y plazo.</p></div>
+    <div class="step"><h3>Muestra</h3><p>Hacemos el molde y una muestra física. Producimos solo cuando la apruebas.</p></div>
+    <div class="step"><h3>Corte</h3><p>Tendido, trazo optimizado y corte por tallas para aprovechar al máximo la tela.</p></div>
+    <div class="step"><h3>Costura</h3><p>Línea de confección con operarios especializados por tipo de operación.</p></div>
+    <div class="step"><h3>Acabado</h3><p>Limpieza de hilos, planchado, etiquetado, doblado y empaque por talla.</p></div>
+    <div class="step"><h3>Entrega</h3><p>Despacho en la fecha acordada, con guía y detalle de cantidades por talla y color.</p></div>
+  </div>
+
+  <div class="quality">
+    <div class="pic"><img src="https://images.unsplash.com/photo-1536867520774-5b4f2628a69b?w=700&h=660&fit=crop&q=75&auto=format" alt=""></div>
+    <div>
+      <div class="kicker">06 · Control de calidad</div>
+      <h3 style="font-size:17pt;margin-bottom:4mm">Revisamos cada prenda antes de que salga.</h3>
+      <ul>
+        <li>Revisión de tela e insumos al recibirlos.</li>
+        <li>Muestra aprobada por el cliente como estándar de producción.</li>
+        <li>Inspección en línea durante la costura.</li>
+        <li>Control final de medidas, costuras y acabados prenda por prenda.</li>
+        <li>Reposición de prendas con fallas de confección. <span class="ph">[confirmar política]</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>TEW Confecciones</span><span>Perfil corporativo · 05</span></div>
+</section>
+
+<!-- ============ 6. CLIENTES Y EXPERIENCIA ============ -->
+<section class="page">
+  <img class="mark" src="../logos/final/logo-web-crema.svg" alt="TEW Confecciones">
+  <div class="kicker">07 · Clientes</div>
+  <h2>Marcas que <em>confían en nosotros</em>.</h2>
+  <div class="logos">
+    <div class="ph-box">Logo cliente 1</div><div class="ph-box">Logo cliente 2</div>
+    <div class="ph-box">Logo cliente 3</div><div class="ph-box">Logo cliente 4</div>
+    <div class="ph-box">Logo cliente 5</div><div class="ph-box">Logo cliente 6</div>
+    <div class="ph-box">Logo cliente 7</div><div class="ph-box">Logo cliente 8</div>
+  </div>
+
+  <h3>Proyectos destacados</h3>
+  <table>
+    <thead><tr><th>Cliente</th><th>Prenda</th><th>Año</th><th>Cantidad</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ph">[Cliente]</span></td><td><span class="ph">[Polos bordados]</span></td><td><span class="ph">[0000]</span></td><td><span class="ph">[0 000 uds.]</span></td></tr>
+      <tr><td><span class="ph">[Cliente]</span></td><td><span class="ph">[Uniformes]</span></td><td><span class="ph">[0000]</span></td><td><span class="ph">[0 000 uds.]</span></td></tr>
+      <tr><td><span class="ph">[Cliente]</span></td><td><span class="ph">[Casacas]</span></td><td><span class="ph">[0000]</span></td><td><span class="ph">[0 000 uds.]</span></td></tr>
+      <tr><td><span class="ph">[Cliente]</span></td><td><span class="ph">[Buzos]</span></td><td><span class="ph">[0000]</span></td><td><span class="ph">[0 000 uds.]</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="certs">
+    <div class="cert"><h3>Formalidad</h3><p>Negocio formal con RUC 10767754111. Emitimos comprobantes electrónicos. <span class="ph">[confirmar]</span></p></div>
+    <div class="cert"><h3>Certificaciones</h3><p><span class="ph">[Ej.: ISO 9001, BPM, Sedex, o “en proceso”]</span></p></div>
+    <div class="cert"><h3>Reconocimientos</h3><p><span class="ph">[Premios, ferias o asociaciones gremiales]</span></p></div>
+  </div>
+
+  <div class="quote-box">
+    <p>“<span class="ph">[Testimonio breve de un cliente sobre la calidad o la puntualidad de TEW Confecciones.]</span>”</p>
+    <span><span class="ph">[Nombre]</span> · <span class="ph">[Cargo, empresa]</span></span>
+  </div>
+  <div class="foot"><span>TEW Confecciones</span><span>Perfil corporativo · 06</span></div>
+</section>
+
+<!-- ============ 7. EQUIPO Y CONTACTO ============ -->
+<section class="page dark">
+  <div class="kicker">08 · Equipo</div>
+  <div class="team">
+    <div class="person"><div class="ph-box">Foto</div><h3><span class="ph">[Nombre]</span></h3><p>Gerente general</p></div>
+    <div class="person"><div class="ph-box">Foto</div><h3><span class="ph">[Nombre]</span></h3><p>Jefe(a) de producción</p></div>
+    <div class="person"><div class="ph-box">Foto</div><h3><span class="ph">[Nombre]</span></h3><p>Atención comercial</p></div>
+  </div>
+
+  <div class="kicker">09 · Contacto</div>
+  <div class="contact">
+    <div><small>WhatsApp</small><span class="ph">[+51 900 000 000]</span></div>
+    <div><small>Correo</small><span class="ph">[ventas@tewconfecciones.com]</span></div>
+    <div><small>Dirección del taller</small><span>Mz. S1 Lt. 20, 3.ª zona Juan Pablo II, San Juan de Lurigancho, Lima</span></div>
+    <div><small>Horario</small><span class="ph">[Lun a sáb, 8:00 a 18:00]</span></div>
+    <div><small>Web y catálogo</small><span>yuto018.github.io/tew-confecciones</span></div>
+    <div><small>Redes sociales</small><span class="ph">[@tewconfecciones]</span></div>
+  </div>
+
+  <div class="closing">
+    <h2>Cuéntanos qué prenda necesitas y <em>te cotizamos</em>.</h2>
+    <img src="../logos/final/logo-web-palo-oscuro.svg" alt="TEW Confecciones">
+  </div>
+  <div class="foot"><span>TEW Confecciones</span><span>Perfil corporativo · 07</span></div>
+</section>
+
+<script>
+/* En pantallas angostas se reduce el documento para que quepa; al imprimir vuelve a tamaño real. */
+(function () {
+  var embed = window.self !== window.top;
+  if (embed) document.documentElement.classList.add("embed");
+  function fit() {
+    var s = Math.min(1, window.innerWidth / (embed ? 794 : 834));
+    document.body.style.zoom = s < 1 ? s : "";
+    if (embed) parent.postMessage({ cvHeight: Math.ceil(document.querySelectorAll(".page").length * 1143 * s) }, "*");
+  }
+  addEventListener("resize", fit);
+  fit();
+})();
+</script>
+</body>
+</html>
